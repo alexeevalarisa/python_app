@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>PyStart: Твой путь в IT</title>
+  <meta name="description" content="Интерактивная платформа для изучения Python">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            background: '#1a1625',
+            foreground: '#f5f5f5',
+            card: '#221d2e',
+            border: '#3d3654',
+            muted: '#2d2640',
+            'muted-foreground': '#a0a0a0',
+            secondary: '#2d2640',
+            'neon-green': '#4ade80',
+            'neon-red': '#f87171',
+            'neon-purple': '#a855f7',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: #1a1625;
+      color: #f5f5f5;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #1a1625; }
+    ::-webkit-scrollbar-thumb { background: #3d3654; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4ade80; }
+    
+    .glass-panel {
+      background: rgba(34, 29, 46, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(61, 54, 84, 0.3);
+    }
+    .code-editor { background: #13111a; }
+    .neon-glow-green {
+      box-shadow: 0 0 5px #4ade80, 0 0 20px rgba(74, 222, 128, 0.5), 0 0 40px rgba(74, 222, 128, 0.3);
+    }
+    .neon-glow-purple {
+      box-shadow: 0 0 5px #a855f7, 0 0 20px rgba(168, 85, 247, 0.5), 0 0 40px rgba(168, 85, 247, 0.3);
+    }
+    
+    /* Hide scrollbar for lesson nav on mobile */
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen">
+  <!-- App Container -->
+  <div id="app"></div>
+
+  <script>
+    // ==================== LESSONS DATA ====================
+    const lessons = [
+      {
+        id: 0,
+        slug: "intro",
+        title: "Введение: Как работают программы?",
+        shortTitle: "Введение",
+        xpReward: 10,
+        theory: {
+          heading: "Добро пожаловать в мир программирования!",
+          blocks: [
+            { type: "text", content: "Ты когда-нибудь задумывался, как работают игры, приложения и сайты? Всё это создано программистами с помощью специальных языков. Сегодня ты начнёшь свой путь в мир программирования с Python — одного из самых популярных и дружелюбных языков в мире!" },
+            { type: "analogy", content: "Представь, что компьютер — это очень исполнительный, но буквальный помощник. Он делает РОВНО то, что ты скажешь — ни больше, ни меньше. Если попросишь 'сделай бутерброд', он будет ждать точных инструкций: взять хлеб, открыть холодильник, достать масло... Программа — это такой подробный рецепт для компьютера." },
+            { type: "definition", content: "Программа — это последовательность инструкций (команд), которые компьютер выполняет одну за другой, сверху вниз. Язык программирования — это способ записать эти инструкции так, чтобы компьютер их понял." },
+            { type: "history", content: "Python был создан в 1991 году голландским программистом Гвидо ван Россумом. Интересный факт: язык назван не в честь змеи, а в честь британского комедийного шоу 'Monty Python's Flying Circus'! Гвидо хотел, чтобы программирование было весёлым." },
+            { type: "concept", content: "Почему Python?\n1) Простой и читаемый синтаксис — код похож на английский язык\n2) Огромное сообщество — всегда найдёшь помощь\n3) Универсальность — веб-сайты, игры, ИИ, анализ данных\n4) Востребованность — одна из самых высокооплачиваемых специальностей" },
+            { type: "code", content: "Вот как выглядит простейшая программа на Python:", code: { filename: "hello.py", code: '# Это комментарий - Python его игнорирует\nprint("Привет, мир!")  # Выводит текст на экран' } },
+            { type: "tip", content: "Комментарии начинаются с символа # и продолжаются до конца строки. Python полностью их игнорирует, но они очень важны для пояснений в коде." },
+            { type: "warning", content: "Python чувствителен к регистру! print и Print — это разные вещи. Ключевые слова Python всегда пишутся маленькими буквами." },
+            { type: "quiz", quiz: { question: "В честь чего назван язык Python?", options: [{ id: "a", text: "В честь змеи питон", isCorrect: false }, { id: "b", text: "В честь комедийного шоу Monty Python", isCorrect: true }, { id: "c", text: "В честь греческого бога", isCorrect: false }], explanation: "Гвидо ван Россум назвал язык в честь британского комедийного шоу 'Monty Python's Flying Circus'." } },
+            { type: "quiz", quiz: { question: "Что делает символ # в Python?", options: [{ id: "a", text: "Умножает числа", isCorrect: false }, { id: "b", text: "Начинает комментарий", isCorrect: true }, { id: "c", text: "Вызывает функцию", isCorrect: false }], explanation: "Символ # начинает комментарий. Всё после # до конца строки Python игнорирует." } }
+          ]
+        },
+        tasks: [
+          { id: 1, title: "Напиши первую программу", description: 'Введи команду print("Привет, Python!") самостоятельно и нажми Запустить. Редактор пустой - пиши код сам!', difficulty: "easy", validator: (code, output) => code.includes('print') && code.includes('"Привет, Python!"') && output.includes('Привет, Python!'), errorExplanations: [{ pattern: "NameError", message: "Ошибка имени! Текст нужно заключить в кавычки.", hint: 'Напиши: print("Привет, Python!")' }, { pattern: /^$/g, message: "Редактор пустой! Напиши код сам.", hint: 'Введи: print("Привет, Python!")' }] },
+          { id: 2, title: "Hello, World!", description: 'Выведи классическое приветствие программистов: print("Hello, World!")', difficulty: "easy", validator: (code, output) => output.toLowerCase().includes("hello") && output.toLowerCase().includes("world"), errorExplanations: [] }
+        ]
+      },
+      {
+        id: 1,
+        slug: "print",
+        title: "Консольный вывод: команда print()",
+        shortTitle: "print()",
+        xpReward: 15,
+        theory: {
+          heading: "Научим компьютер говорить!",
+          blocks: [
+            { type: "text", content: "Самая первая вещь, которую нужно уметь в программировании — это выводить информацию на экран. В Python для этого используется функция print(). Это как громкоговоритель для твоей программы!" },
+            { type: "definition", content: "Функция print() — встроенная функция Python, которая выводит переданные ей данные в консоль (на экран). Консоль — это текстовый интерфейс, где отображаются результаты работы программы." },
+            { type: "concept", content: 'Синтаксис: print(что_вывести)\n\nТекст (строки) нужно заключать в кавычки — одинарные (\'текст\') или двойные ("текст"). Числа пишутся без кавычек.' },
+            { type: "code", content: "Базовое использование print():", code: { filename: "print_basic.py", code: '# Вывод текста (строк)\nprint("Привет, мир!")        # двойные кавычки\nprint(\'Одинарные тоже ОК\')   # одинарные кавычки\n\n# Вывод чисел (БЕЗ кавычек!)\nprint(42)                     # целое число\nprint(3.14)                   # дробное число\n\n# Вывод результата вычислений\nprint(2 + 2)                  # выведет 4' } },
+            { type: "code", content: "Вывод нескольких значений:", code: { filename: "print_multiple.py", code: '# Несколько значений через запятую\nprint("Меня зовут", "Алекс")  # Меня зовут Алекс\nprint("Мне", 15, "лет")       # Мне 15 лет\nprint("2 + 2 =", 2 + 2)       # 2 + 2 = 4' } },
+            { type: "warning", content: 'ВАЖНО: Текст ОБЯЗАТЕЛЬНО должен быть в кавычках! Если написать print(Привет) без кавычек, Python подумает, что Привет — это имя переменной, и выдаст ошибку NameError.' },
+            { type: "example", content: "Типичные ошибки новичков:", code: { filename: "errors.py", code: '# ОШИБКА 1: Забыли кавычки\nprint(Привет)           # NameError!\n# Правильно: print("Привет")\n\n# ОШИБКА 2: Неправильный регистр\nPrint("Привет")         # NameError!\n# Правильно: print("Привет")' } },
+            { type: "tip", content: 'Какие кавычки использовать? Если в тексте есть апостроф, используй двойные: print("It\'s cool"). Главное — открывающая и закрывающая кавычки должны быть одинаковыми!' },
+            { type: "quiz", quiz: { question: "Какой код выведет текст БЕЗ ошибки?", options: [{ id: "a", text: "print(Hello World)", isCorrect: false }, { id: "b", text: 'print("Hello World")', isCorrect: true }, { id: "c", text: "Print('Hello World')", isCorrect: false }], explanation: 'Правильный ответ: print("Hello World"). Текст должен быть в кавычках, команда print с маленькой буквы.' } },
+            { type: "quiz", quiz: { question: "Что выведет код: print(2 + 3)?", options: [{ id: "a", text: "2 + 3", isCorrect: false }, { id: "b", text: "5", isCorrect: true }, { id: "c", text: "Ошибка", isCorrect: false }], explanation: "Python сначала вычислит выражение 2 + 3 = 5, а потом выведет результат." } }
+          ]
+        },
+        tasks: [
+          { id: 1, title: "Познакомься", description: 'Выведи своё имя с помощью print(). Например: print("Меня зовут Анна")', difficulty: "easy", validator: (code, output) => code.includes("print") && (code.includes('"') || code.includes("'")) && output.length > 0, errorExplanations: [{ pattern: "NameError", message: "Текст нужно заключить в кавычки!", hint: 'Напиши: print("твой текст")' }] },
+          { id: 2, title: "Три строки", description: "Выведи три разных предложения на трёх строках. Используй три команды print().", difficulty: "easy", validator: (code) => (code.match(/print\s*\(/g) || []).length >= 3, errorExplanations: [] },
+          { id: 3, title: "Калькулятор", description: "Выведи результат вычисления 123 + 456. Не используй кавычки для чисел!", difficulty: "medium", validator: (code, output) => code.includes("123") && code.includes("+") && output.includes("579"), errorExplanations: [{ pattern: '"123"', message: "Числа пишутся без кавычек!", hint: 'print(123 + 456), а не print("123 + 456")' }] }
+        ]
+      },
+      {
+        id: 2,
+        slug: "variables",
+        title: "Переменные: Коробки для данных",
+        shortTitle: "Переменные",
+        xpReward: 20,
+        theory: {
+          heading: "Учимся хранить информацию",
+          blocks: [
+            { type: "text", content: "Что делать, если нужно использовать одно и то же значение много раз? Или сохранить результат вычисления? Для этого существуют переменные — именованные 'коробки' для хранения данных." },
+            { type: "analogy", content: "Представь, что у тебя много коробок, и на каждой — наклейка с названием: 'Имя клиента', 'Сумма заказа'. Ты можешь положить что-то в коробку, посмотреть содержимое или заменить его. Переменные работают точно так же!" },
+            { type: "definition", content: "Переменная — это именованное место в памяти компьютера для хранения данных. Имя переменной — это 'наклейка на коробке', а значение — то, что лежит внутри." },
+            { type: "concept", content: "Оператор = (присваивание) помещает значение в переменную.\n\nВАЖНО: это НЕ математическое равенство!\nx = 5 означает 'положить число 5 в коробку с названием x'." },
+            { type: "code", content: "Создание и использование переменных:", code: { filename: "variables.py", code: '# Создаём переменные\nname = "Алексей"      # строка\nage = 15              # число\n\n# Используем переменные\nprint(name)           # Алексей\nprint(age)            # 15\n\n# В вычислениях\nnext_year = age + 1\nprint(next_year)      # 16' } },
+            { type: "code", content: "Изменение значений:", code: { filename: "change_vars.py", code: '# Создаём переменную\nscore = 0\nprint(score)    # 0\n\n# Изменяем значение\nscore = 10\nprint(score)    # 10\n\n# Используем текущее значение\nscore = score + 5\nprint(score)    # 15' } },
+            { type: "warning", content: "Правила именования переменных:\n1) Только буквы, цифры и подчёркивание (_)\n2) НЕ может начинаться с цифры\n3) Нельзя использовать пробелы\n4) Нельзя использовать ключевые слова Python (if, for, print)" },
+            { type: "example", content: "Правильные и НЕПРАВИЛЬНЫЕ имена:", code: { filename: "naming.py", code: '# ПРАВИЛЬНЫЕ имена\nuser_name = "Иван"\nage2 = 20\n_private = "секрет"\n\n# НЕПРАВИЛЬНЫЕ имена (ошибки!)\n# 2name = "Ваня"      # Начинается с цифры\n# my-name = "Оля"     # Дефис запрещён\n# my name = "Петя"    # Пробелы запрещены' } },
+            { type: "tip", content: 'Рекомендации: используй snake_case (слова_через_подчёркивание) — это стандарт Python. Давай понятные имена: user_age вместо a, total_price вместо x.' },
+            { type: "quiz", quiz: { question: "Какое имя переменной вызовет ОШИБКУ?", options: [{ id: "a", text: "my_variable", isCorrect: false }, { id: "b", text: "_hidden", isCorrect: false }, { id: "c", text: "2nd_place", isCorrect: true }], explanation: "Имя переменной не может начинаться с цифры! 2nd_place вызовет ошибку." } },
+            { type: "quiz", quiz: { question: "Что выведет код?\nx = 5\nx = x + 3\nprint(x)", options: [{ id: "a", text: "5", isCorrect: false }, { id: "b", text: "8", isCorrect: true }, { id: "c", text: "x + 3", isCorrect: false }], explanation: "Сначала x = 5, потом x = x + 3 = 5 + 3 = 8." } }
+          ]
+        },
+        tasks: [
+          { id: 1, title: "Создай визитку", description: "Создай три переменные: name (имя), age (возраст), city (город). Выведи каждую с помощью print().", difficulty: "easy", validator: (code) => code.includes("name") && code.includes("age") && code.includes("city") && (code.match(/print/g) || []).length >= 3, errorExplanations: [{ pattern: "NameError", message: "Переменная не существует!", hint: "Сначала создай переменную (name = 'значение'), потом используй." }] },
+          { id: 2, title: "Калькулятор возраста", description: "Создай переменную age со своим возрастом. Создай next_year = age + 1. Выведи next_year.", difficulty: "easy", validator: (code, output) => code.includes("age") && code.includes("next_year") && /^\d+$/.test(output.trim()), errorExplanations: [] },
+          { id: 3, title: "Обмен значениями", description: 'Создай a = "первый" и b = "второй". Поменяй местами (a, b = b, a). Выведи обе.', difficulty: "medium", validator: (code, output) => output.includes("второй") && output.includes("первый") && output.indexOf("второй") < output.indexOf("первый"), errorExplanations: [] }
+        ]
+      },
+      {
+        id: 3,
+        slug: "data-types",
+        title: "Типы данных: Числа, строки, логика",
+        shortTitle: "Типы данных",
+        xpReward: 25,
+        theory: {
+          heading: "Разные виды информации",
+          blocks: [
+            { type: "text", content: "В реальной жизни мы различаем разные виды информации: числа (можно складывать), текст (можно читать), ответы да/нет (логика). Python тоже различает типы данных и обрабатывает их по-разному." },
+            { type: "definition", content: "Тип данных определяет, какие значения может принимать переменная и какие операции с ней можно выполнять. Python автоматически определяет тип по значению." },
+            { type: "concept", content: 'Основные типы данных в Python:\n- int — целые числа: 42, -10, 0\n- float — дробные числа: 3.14, -0.5\n- str — строки (текст): "привет", \'Python\'\n- bool — логические значения: True или False' },
+            { type: "code", content: "Примеры всех типов:", code: { filename: "types.py", code: '# Целые числа (int)\nage = 15\nprint(type(age))  # <class \'int\'>\n\n# Дробные числа (float)\nprice = 199.99\nprint(type(price))  # <class \'float\'>\n\n# Строки (str)\nname = "Python"\nprint(type(name))  # <class \'str\'>\n\n# Логические (bool)\nis_student = True\nprint(type(is_student))  # <class \'bool\'>' } },
+            { type: "warning", content: '"42" и 42 — это РАЗНЫЕ вещи! Первое — строка (текст), второе — число. "42" + "8" = "428" (склейка), а 42 + 8 = 50 (математика).' },
+            { type: "code", content: "Преобразование типов:", code: { filename: "conversion.py", code: '# Строка -> Число\ntext = "42"\nnum = int(text)       # 42\n\n# Число -> Строка\nage = 15\ntext = str(age)       # "15"\n\n# Конкатенация с преобразованием\nprint("Возраст: " + str(15))  # Возраст: 15' } },
+            { type: "tip", content: "При делении / результат ВСЕГДА float, даже если делится нацело: 10 / 2 = 5.0 (не 5!). Для целочисленного деления используй // (два слэша)." },
+            { type: "quiz", quiz: { question: 'Какой тип у значения "3.14"?', options: [{ id: "a", text: "int", isCorrect: false }, { id: "b", text: "float", isCorrect: false }, { id: "c", text: "str", isCorrect: true }], explanation: 'Кавычки делают любое значение СТРОКОЙ! "3.14" — это текст из 4 символов.' } },
+            { type: "quiz", quiz: { question: 'Что выведет: print("5" + "3")?', options: [{ id: "a", text: "8", isCorrect: false }, { id: "b", text: "53", isCorrect: true }, { id: "c", text: "Ошибка", isCorrect: false }], explanation: '"5" и "3" — строки! Оператор + для строк означает склеивание: "5" + "3" = "53".' } }
+          ]
+        },
+        tasks: [
+          { id: 1, title: "Детектив типов", description: 'Создай 4 переменные разных типов (int, float, str, bool) и выведи type() каждой.', difficulty: "easy", validator: (code) => code.includes("type") && (code.match(/type\s*\(/g) || []).length >= 4, errorExplanations: [] },
+          { id: 2, title: "Преобразователь", description: 'Создай text = "100". Преобразуй в число через int() и выведи умноженное на 2.', difficulty: "medium", validator: (code, output) => code.includes("int") && output.includes("200"), errorExplanations: [{ pattern: "TypeError", message: "Нельзя складывать строки и числа!", hint: 'Используй str() или int() для преобразования.' }] }
+        ]
+      },
+      {
+        id: 4,
+        slug: "arithmetic",
+        title: "Арифметика: Математика в Python",
+        shortTitle: "Арифметика",
+        xpReward: 20,
+        theory: {
+          heading: "Python — твой умный калькулятор",
+          blocks: [
+            { type: "text", content: "Python умеет выполнять любые математические операции — от простого сложения до сложных формул. Ты можешь использовать его как суперкалькулятор!" },
+            { type: "definition", content: "Арифметические операторы: + (сложение), - (вычитание), * (умножение), / (деление), // (целочисленное деление), % (остаток), ** (степень)." },
+            { type: "code", content: "Все математические операторы:", code: { filename: "operators.py", code: "a = 17\nb = 5\n\nprint(a + b)   # 22  сложение\nprint(a - b)   # 12  вычитание\nprint(a * b)   # 85  умножение\nprint(a / b)   # 3.4 деление (всегда float!)\nprint(a // b)  # 3   целочисленное деление\nprint(a % b)   # 2   остаток от деления\nprint(a ** b)  # 1419857 степень (17^5)" } },
+            { type: "concept", content: "Приоритет операций (как в математике):\n1) Скобки () — первые\n2) Степень **\n3) Умножение *, деление /, //, %\n4) Сложение + и вычитание -\n\nИспользуй скобки для ясности!" },
+            { type: "code", content: "Целочисленное деление и остаток:", code: { filename: "div_mod.py", code: "# Практическое применение\nminutes = 135\nhours = minutes // 60    # 2 часа\nmins = minutes % 60      # 15 минут\nprint(hours, 'ч', mins, 'мин')  # 2 ч 15 мин\n\n# Проверка на чётность\nnum = 42\nif num % 2 == 0:\n    print('Чётное')" } },
+            { type: "warning", content: "Деление на ноль вызывает ZeroDivisionError! Всегда проверяй делитель." },
+            { type: "tip", content: "Сокращённая запись: x += 5 это то же, что x = x + 5. Работает для всех операторов: -=, *=, /=, //=, %=, **=" },
+            { type: "quiz", quiz: { question: "Что выведет 17 % 5?", options: [{ id: "a", text: "3.4", isCorrect: false }, { id: "b", text: "3", isCorrect: false }, { id: "c", text: "2", isCorrect: true }], explanation: "% даёт остаток от деления. 17 = 5 * 3 + 2, остаток = 2." } },
+            { type: "quiz", quiz: { question: "Что выведет 2 ** 3?", options: [{ id: "a", text: "6", isCorrect: false }, { id: "b", text: "8", isCorrect: true }, { id: "c", text: "5", isCorrect: false }], explanation: "** — возведение в степень. 2 ** 3 = 2^3 = 8." } }
+          ]
+        },
+        tasks: [
+          { id: 1, title: "Простой калькулятор", description: "Создай a = 20 и b = 7. Выведи результаты всех операций: +, -, *, /, //, %, **", difficulty: "easy", validator: (code) => code.includes("+") && code.includes("-") && code.includes("*") && code.includes("/") && code.includes("**"), errorExplanations: [] },
+          { id: 2, title: "Время в минуты", description: "Создай total_minutes = 150. Вычисли часы (// 60) и минуты (% 60). Выведи оба значения.", difficulty: "medium", validator: (code, output) => code.includes("//") && code.includes("%") && output.includes("2") && output.includes("30"), errorExplanations: [] }
+        ]
+      },
+      {
+        id: 5,
+        slug: "input",
+        title: "Ввод данных: функция input()",
+        shortTitle: "input()",
+        xpReward: 20,
+        theory: {
+          heading: "Общаемся с пользователем",
+          blocks: [
+            { type: "text", content: "До сих пор наши программы были 'немыми' — они не спрашивали ничего у пользователя. Функция input() позволяет программе задавать вопросы и получать ответы!" },
+            { type: "definition", content: "Функция input(подсказка) выводит подсказку на экран, ждёт ввода от пользователя и возвращает введённый текст как строку (str)." },
+            { type: "concept", content: 'Синтаксис: переменная = input("Текст подсказки: ")\n\nВАЖНО: input() ВСЕГДА возвращает строку! Даже если пользователь ввёл число, оно будет строкой "42", а не числом 42.' },
+            { type: "code", content: "Базовое использование input():", code: { filename: "input_basic.py", code: '# Простой ввод\nname = input("Как тебя зовут? ")\nprint("Привет,", name)\n\n# input() возвращает строку!\nage_text = input("Сколько тебе лет? ")\nprint(type(age_text))  # <class \'str\'>' } },
+            { type: "warning", content: 'input() ВСЕГДА возвращает строку! Если нужно число, используй int() или float():\nage = int(input("Возраст: "))\nprice = float(input("Цена: "))' },
+            { type: "code", content: "Преобразование ввода в число:", code: { filename: "input_number.py", code: '# Получаем число от пользователя\nage = int(input("Введи возраст: "))\n\n# Теперь можно делать математику!\nnext_year = age + 1\nprint("Через год тебе будет", next_year)' } },
+            { type: "tip", content: "Не забывай пробел в конце подсказки! 'Имя: ' выглядит лучше, чем 'Имя:' — пользователю удобнее вводить после пробела." },
+            { type: "quiz", quiz: { question: "Что вернёт input() если ввести 42?", options: [{ id: "a", text: "Число 42", isCorrect: false }, { id: "b", text: 'Строку "42"', isCorrect: true }, { id: "c", text: "Ошибку", isCorrect: false }], explanation: 'input() ВСЕГДА возвращает строку! Для числа нужно: int(input("..."))' } }
+          ]
+        },
+        tasks: [
+          { id: 1, title: "Приветствие", description: 'Спроси имя пользователя через input() и выведи "Привет, [имя]!"', difficulty: "easy", validator: (code) => code.includes("input") && code.includes("print"), errorExplanations: [] },
+          { id: 2, title: "Сумма двух чисел", description: "Спроси два числа через input() и выведи их сумму. Не забудь int()!", difficulty: "medium", validator: (code, output) => code.includes("int") && code.includes("input") && code.includes("+"), errorExplanations: [{ pattern: "TypeError", message: "Забыл преобразовать в число!", hint: "Используй int(input(...)) для получения числа." }] }
+        ]
+      },
+      {
+        id: 6,
+        slug: "fstrings",
+        title: "f-строки: Красивое форматирование",
+        shortTitle: "f-строки",
+        xpReward: 20,
+        theory: {
+          heading: "Элегантный способ создавать строки",
+          blocks: [
+            { type: "text", content: "Мы уже умеем соединять строки с помощью + и запятой в print(). Но есть способ лучше — f-строки! Они появились в Python 3.6 и стали стандартом форматирования." },
+            { type: "definition", content: 'f-строка — это строка с буквой f перед кавычками: f"текст". Внутри можно использовать {переменная} для вставки значений. Python автоматически преобразует их в текст!' },
+            { type: "concept", content: 'Синтаксис: f"текст {переменная} ещё текст"\n\nВыражение в {скобках} вычисляется и вставляется в строку. Можно вставлять переменные, вычисления, вызовы функций!' },
+            { type: "code", content: "Сравнение способов:", code: { filename: "fstrings.py", code: 'name = "Алекс"\nage = 15\n\n# Способ 1: Конкатенация (+) — неудобно\nmsg1 = "Меня зовут " + name + ", мне " + str(age)\n\n# Способ 2: f-строки — ЛУЧШИЙ!\nmsg2 = f"Меня зовут {name}, мне {age} лет"\nprint(msg2)  # Меня зовут Алекс, мне 15 лет' } },
+            { type: "code", content: "Выражения внутри f-строк:", code: { filename: "fstring_expr.py", code: 'a = 10\nb = 3\n\n# Арифметика прямо в f-строке\nprint(f"{a} + {b} = {a + b}")      # 10 + 3 = 13\nprint(f"{a} / {b} = {a / b:.2f}")  # 10 / 3 = 3.33\n\n# Вызовы функций\nname = "python"\nprint(f"Язык: {name.upper()}")     # Язык: PYTHON' } },
+            { type: "tip", content: 'Форматирование чисел: {число:.2f} — 2 знака после запятой, {число:,} — разделитель тысяч.' },
+            { type: "warning", content: 'Не забудь букву f перед кавычками! Без неё {переменная} будет обычным текстом.' },
+            { type: "quiz", quiz: { question: 'Что выведет: name = "Боб"; print(f"Привет, {name}!")?', options: [{ id: "a", text: "Привет, {name}!", isCorrect: false }, { id: "b", text: "Привет, Боб!", isCorrect: true }], explanation: "f-строка подставляет значение переменной name внутрь текста." } }
+          ]
+        },
+        tasks: [
+          { id: 1, title: "Визитка с f-строкой", description: 'Создай переменные name и age. Выведи: "Меня зовут [имя], мне [возраст] лет" используя f-строку.', difficulty: "easy", validator: (code) => code.includes('f"') && code.includes("{name}") && code.includes("{age}"), errorExplanations: [{ pattern: '"{name}"', message: "Забыл букву f перед строкой!", hint: 'Нужно: f"текст {переменная}"' }] },
+          { id: 2, title: "Калькулятор в f-строке", description: 'Создай a = 10 и b = 3. Выведи: "10 / 3 = 3.33" используя форматирование :.2f для округления.', difficulty: "medium", validator: (code, output) => code.includes(":.2f") && output.includes("3.33"), errorExplanations: [] }
+        ]
+      },
+      {
+        id: 7,
+        slug: "conditions",
+        title: "Условия: if, elif, else",
+        shortTitle: "Условия if/else",
+        xpReward: 30,
+        theory: {
+          heading: "Учим программу принимать решения",
+          blocks: [
+            { type: "text", content: "До сих пор программы выполнялись строго сверху вниз. Но в реальной жизни нужны решения: ЕСЛИ пользователю 18+, показать контент, ИНАЧЕ — отказать. Условные конструкции позволяют программе выбирать!" },
+            { type: "definition", content: "Условная конструкция if проверяет условие. Если True — выполняется блок кода. Если False — пропускается. else — что делать если ложно. elif — 'иначе если'." },
+            { type: "concept", content: "Синтаксис: if условие: (блок с отступом)\n\nВАЖНО: после условия ОБЯЗАТЕЛЬНО двоеточие! Тело блока ОБЯЗАТЕЛЬНО с отступом (4 пробела)." },
+            { type: "code", content: "Базовая конструкция if:", code: { filename: "if_basic.py", code: 'age = 20\n\nif age >= 18:\n    print("Добро пожаловать!")\nelse:\n    print("Вам ещё нет 18")\n\n# Результат: Добро пожаловать!' } },
+            { type: "text", content: "Операторы сравнения: == (равно), != (не равно), > (больше), < (меньше), >= (больше или равно), <= (меньше или равно)." },
+            { type: "warning", content: "ЧАСТАЯ ОШИБКА: if x = 5: вместо if x == 5:! Один знак = это присваивание, два == это сравнение." },
+            { type: "code", content: "Конструкция if-elif-else:", code: { filename: "if_elif.py", code: 'score = 85\n\nif score >= 90:\n    grade = "Отлично"\nelif score >= 75:\n    grade = "Хорошо"\nelif score >= 60:\n    grade = "Удовлетворительно"\nelse:\n    grade = "Неуд"\n\nprint(grade)  # Хорошо' } },
+            { type: "code", content: "Логические операторы:", code: { filename: "logical.py", code: 'age = 25\nhas_license = True\n\n# and — оба условия True\nif age >= 18 and has_license:\n    print("Можете водить")\n\n# or — хотя бы одно True\nif age < 12 or age > 65:\n    print("Льготный билет")\n\n# not — отрицание\nif not has_license:\n    print("Нужны права")' } },
+            { type: "quiz", quiz: { question: "Какой оператор для СРАВНЕНИЯ?", options: [{ id: "a", text: "=", isCorrect: false }, { id: "b", text: "==", isCorrect: true }, { id: "c", text: "===", isCorrect: false }], explanation: "Для сравнения == (два знака). Один = это присваивание." } },
+            { type: "quiz", quiz: { question: "Что обязательно после условия if?", options: [{ id: "a", text: "Точка с запятой ;", isCorrect: false }, { id: "b", text: "Двоеточие :", isCorrect: true }, { id: "c", text: "Скобка {", isCorrect: false }], explanation: "После if обязательно двоеточие! if age >= 18:" } }
+          ]
+        },
+        tasks: [
+          { id: 1, title: "Проверка возраста", description: 'Создай age = 20. Если >= 18, выведи "Совершеннолетний", иначе "Несовершеннолетний".', difficulty: "easy", validator: (code) => code.includes("if") && code.includes(">=") && code.includes("18"), errorExplanations: [{ pattern: /if.*[^=]=[^=]/, message: "Используй == для сравнения!", hint: "if x == 5: (два знака равно)" }] },
+          { id: 2, title: "Оценка по баллам", description: 'Создай score = 85. Выведи оценку: >=90 "Отлично", >=75 "Хорошо", >=60 "Удовл", иначе "Неуд". Используй if/elif/else.', difficulty: "medium", validator: (code) => code.includes("if") && code.includes("elif") && code.includes("else"), errorExplanations: [] },
+          { id: 3, title: "Чётное или нечётное", description: 'Создай number = 42. Проверь делится ли на 2 (% 2 == 0). Выведи "Чётное" или "Нечётное".', difficulty: "medium", validator: (code, output) => code.includes("%") && code.includes("2"), errorExplanations: [] }
+        ]
+      },
+      {
+        id: 8,
+        slug: "for-loop",
+        title: "Цикл for: Перебираем элементы",
+        shortTitle: "Цикл for",
+        xpReward: 30,
+        theory: {
+          heading: "Проходим по коллекциям",
+          blocks: [
+            { type: "text", content: "Цикл for — главный инструмент для перебора элементов. Он проходит по каждому элементу коллекции (списка, строки, диапазона) и выполняет код для каждого." },
+            { type: "definition", content: "Цикл for перебирает элементы последовательности один за другим. В переменную цикла по очереди попадает каждый элемент." },
+            { type: "concept", content: "Синтаксис: for переменная in коллекция: (блок с отступом)\n\nrange(n) — создаёт последовательность от 0 до n-1.\nrange(a, b) — от a до b-1.\nrange(a, b, шаг) — с заданным шагом." },
+            { type: "code", content: "Базовый цикл for:", code: { filename: "for_basic.py", code: '# Перебор диапазона\nfor i in range(5):\n    print(i)  # 0, 1, 2, 3, 4\n\n# Перебор списка\nfruits = ["яблоко", "банан", "груша"]\nfor fruit in fruits:\n    print(fruit)\n\n# Перебор строки\nfor char in "Python":\n    print(char)  # P, y, t, h, o, n' } },
+            { type: "code", content: "Варианты range():", code: { filename: "range_examples.py", code: '# range(конец) — от 0 до конца-1\nfor i in range(3):\n    print(i)  # 0, 1, 2\n\n# range(начало, конец)\nfor i in range(1, 4):\n    print(i)  # 1, 2, 3\n\n# range(начало, конец, шаг)\nfor i in range(0, 10, 2):\n    print(i)  # 0, 2, 4, 6, 8\n\n# Обратный отсчёт\nfor i in range(5, 0, -1):\n    print(i)  # 5, 4, 3, 2, 1' } },
+            { type: "tip", content: "for i in range(len(список)) — когда нужен и индекс, и элемент. Но лучше: for i, item in enumerate(список)" },
+            { type: "quiz", quiz: { question: "Сколько раз выполнится: for i in range(5)?", options: [{ id: "a", text: "4 раза", isCorrect: false }, { id: "b", text: "5 раз", isCorrect: true }, { id: "c", text: "6 раз", isCorrect: false }], explanation: "range(5) создаёт 0, 1, 2, 3, 4 — ровно 5 элементов." } }
+          ]
+        },
+        tasks: [
+          { id: 1, title: "Числа от 1 до 5", description: "Выведи числа от 1 до 5 с помощью for и range(). Помни: range(1, 6) даёт числа 1,2,3,4,5.", difficulty: "easy", validator: (code, output) => code.includes("for") && code.includes("range") && output.includes("1") && output.includes("5"), errorExplanations: [] },
+          { id: 2, title: "Таблица умножения", description: "Выведи таблицу умножения на 5 (от 5*1=5 до 5*10=50) используя цикл for.", difficulty: "medium", validator: (code, output) => code.includes("for") && output.includes("5") && output.includes("50"), errorExplanations: [] },
+          { id: 3, title: "Сумма чисел", description: "Вычисли и выведи сумму всех чисел от 1 до 100. Используй переменную total и цикл for.", difficulty: "medium", validator: (code, output) => code.includes("for") && output.includes("5050"), errorExplanations: [] }
+        ]
+      },
+      {
+        id: 9,
+        slug: "lists",
+        title: "Списки: Коллекции данных",
+        shortTitle: "Списки",
+        xpReward: 35,
+        theory: {
+          heading: "Храним много значений в одном месте",
+          blocks: [
+            { type: "text", content: "Что если нужно хранить много связанных значений — имена учеников, оценки, товары в корзине? Создавать отдельную переменную для каждого? Нет! Для этого есть списки." },
+            { type: "definition", content: "Список (list) — это упорядоченная коллекция элементов. Элементы могут быть любого типа и разных типов одновременно. Списки изменяемы — можно добавлять, удалять, менять элементы." },
+            { type: "concept", content: 'Синтаксис: список = [элемент1, элемент2, ...]\n\nИндексация начинается с 0!\nсписок[0] — первый элемент\nсписок[-1] — последний элемент' },
+            { type: "code", content: "Создание и доступ к элементам:", code: { filename: "lists_basic.py", code: '# Создание списка\nfruits = ["яблоко", "банан", "груша"]\nnumbers = [1, 2, 3, 4, 5]\nmixed = ["текст", 42, True, 3.14]\nempty = []\n\n# Доступ по индексу (с 0!)\nprint(fruits[0])   # яблоко (первый)\nprint(fruits[1])   # банан (второй)\nprint(fruits[-1])  # груша (последний)\n\n# Длина списка\nprint(len(fruits))  # 3' } },
+            { type: "warning", content: "Индексы начинаются с 0! В списке из 3 элементов индексы: 0, 1, 2. Обращение к индексу 3 вызовет IndexError!" },
+            { type: "code", content: "Изменение списков:", code: { filename: "lists_modify.py", code: 'fruits = ["яблоко", "банан"]\n\n# Добавление\nfruits.append("груша")      # в конец\nfruits.insert(0, "манго")   # по индексу\nprint(fruits)  # ["манго", "яблоко", "банан", "груша"]\n\n# Удаление\nfruits.remove("банан")      # по значению\ndel fruits[0]               # по индексу\nlast = fruits.pop()         # последний и вернуть\n\n# Изменение\nfruits[0] = "киви"' } },
+            { type: "code", content: "Перебор списка:", code: { filename: "lists_iterate.py", code: 'numbers = [10, 20, 30, 40, 50]\n\n# Перебор элементов\nfor num in numbers:\n    print(num)\n\n# С индексом\nfor i in range(len(numbers)):\n    print(f"Индекс {i}: {numbers[i]}")\n\n# Лучший способ — enumerate\nfor i, num in enumerate(numbers):\n    print(f"Индекс {i}: {num}")' } },
+            { type: "tip", content: "Полезные методы: append(), insert(), remove(), pop(), sort(), reverse(), index(), count(), clear()" },
+            { type: "quiz", quiz: { question: "Что вернёт ['a', 'b', 'c'][1]?", options: [{ id: "a", text: "'a'", isCorrect: false }, { id: "b", text: "'b'", isCorrect: true }, { id: "c", text: "'c'", isCorrect: false }], explanation: "Индексация с 0! Индекс 1 — это второй элемент, то есть 'b'." } }
+          ]
+        },
+        tasks: [
+          { id: 1, title: "Создай список", description: 'Создай список colors с 3 цветами. Выведи каждый через for.', difficulty: "easy", validator: (code) => code.includes("[") && code.includes("]") && code.includes("for"), errorExplanations: [] },
+          { id: 2, title: "Добавь элемент", description: 'Создай список nums = [1, 2, 3]. Добавь 4 через append(). Выведи список.', difficulty: "easy", validator: (code, output) => code.includes("append") && output.includes("4"), errorExplanations: [] },
+          { id: 3, title: "Сумма списка", description: "Создай список чисел. Вычисли и выведи сумму всех элементов.", difficulty: "medium", validator: (code) => code.includes("for") && code.includes("+="), errorExplanations: [{ pattern: "IndexError", message: "Индекс за пределами списка!", hint: "Индексы начинаются с 0. В списке из 3 элементов: 0, 1, 2." }] }
+        ]
+      }
+    ];
+
+// ==================== VERSION CHECK (clear old cache) ====================
+  const APP_VERSION = '8.0';
+  (function() {
+    try {
+      const savedVersion = localStorage.getItem('pystart_version');
+      if (savedVersion !== APP_VERSION) {
+        localStorage.clear();
+        localStorage.setItem('pystart_version', APP_VERSION);
+      }
+    } catch (e) {}
+  })();
+
+  // ==================== USER PROFILE MANAGEMENT ====================
+  function loadUserProfile() {
+    try {
+      const saved = localStorage.getItem('pystart_user');
+      if (saved) {
+        return JSON.parse(saved);
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function saveUserProfile(user) {
+    try {
+      localStorage.setItem('pystart_user', JSON.stringify(user));
+      syncWithDatabase(user);
+    } catch (e) {}
+  }
+
+  function createUserProfile(firstName, lastName, userClass) {
+    return {
+      firstName: firstName,
+      lastName: lastName,
+      userClass: userClass,
+      xp: 0,
+      completedLessons: [],
+      createdAt: new Date().toISOString()
+    };
+  }
+
+  // ==================== AIRTABLE INTEGRATION ====================
+  const AIRTABLE_TOKEN = 'patNoBBPVPp71nPcD.fc3b317bfe29757d93e1c9857cb3fc8b0073c7831bbf25ca171c7de9016bf80d';
+  const AIRTABLE_BASE_ID = 'app5TMqWNWSh1FOe2';
+  const AIRTABLE_TABLE = 'Table 1';
+
+async function syncWithDatabase(userProfile) {
+    const url = userProfile.airtableId 
+      ? `https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/Table%201/${userProfile.airtableId}`
+      : `https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/Table%201`;
+    
+    console.log('[v0] syncWithDatabase called, airtableId:', userProfile.airtableId);
+    
+    try {
+      if (userProfile.airtableId) {
+        // Update existing record
+        const response = await fetch(url, {
+          method: 'PATCH',
+          headers: {
+            'Authorization': `Bearer ${AIRTABLE_TOKEN}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            fields: {
+              "FirstName": userProfile.firstName,
+              "LastName": userProfile.lastName,
+              "Class": userProfile.userClass,
+              "Progress": userProfile.xp || 0,
+              "CompletedLessons": userProfile.completedLessons ? userProfile.completedLessons.join(', ') : ''
+            }
+          })
+        });
+        
+        console.log('[v0] PATCH response status:', response.status);
+        
+        if (response.ok) {
+          console.log('[v0] Airtable record updated successfully');
+        } else {
+          const errorData = await response.json();
+          console.error('[v0] Airtable update error:', errorData);
+        }
+      } else {
+        // Create new record
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${AIRTABLE_TOKEN}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            records: [
+              {
+                fields: {
+                  "FirstName": userProfile.firstName,
+                  "LastName": userProfile.lastName,
+                  "Class": userProfile.userClass,
+                  "Progress": userProfile.xp || 0,
+                  "CompletedLessons": ""
+                }
+              }
+            ]
+          })
+        });
+        
+        console.log('[v0] POST response status:', response.status);
+        
+        if (response.ok) {
+          const data = await response.json();
+          if (data.records && data.records[0]) {
+            userProfile.airtableId = data.records[0].id;
+            localStorage.setItem('pystart_user', JSON.stringify(userProfile));
+            console.log('[v0] Airtable record created:', userProfile.airtableId);
+          }
+        } else {
+          const errorData = await response.json();
+          console.error('[v0] Airtable create error:', errorData);
+        }
+      }
+    } catch (error) {
+      console.error('[v0] Airtable sync error:', error);
+    }
+  }
+
+  function logoutUser() {
+    localStorage.removeItem('pystart_user');
+    currentUser = null;
+    isLoggedIn = false;
+    currentView = 'login';
+    renderApp();
+  }
+
+  let currentUser = loadUserProfile();
+  let isLoggedIn = currentUser !== null;
+
+  // ==================== PROGRESS MANAGEMENT ====================
+  function loadProgress() {
+    if (currentUser) {
+      return { completedLessons: currentUser.completedLessons || [], totalXp: currentUser.xp || 0 };
+    }
+    return { completedLessons: [], totalXp: 0 };
+  }
+  
+  function saveProgress(progress) {
+    if (currentUser) {
+      currentUser.completedLessons = progress.completedLessons;
+      currentUser.xp = progress.totalXp;
+      saveUserProfile(currentUser);
+    }
+  }
+
+  let progress = loadProgress();
+
+    function isLessonCompleted(lessonId) {
+      return progress.completedLessons.includes(lessonId);
+    }
+
+    function isLessonUnlocked(lessonId) {
+      if (lessonId === 0) return true;
+      return progress.completedLessons.includes(lessonId - 1);
+    }
+
+    function markLessonComplete(lessonId, xp) {
+      if (!progress.completedLessons.includes(lessonId)) {
+        progress.completedLessons.push(lessonId);
+        progress.totalXp += xp;
+        saveProgress(progress);
+      }
+    }
+
+    function getProgressPercent() {
+      return (progress.completedLessons.length / lessons.length) * 100;
+    }
+
+    // ==================== PYTHON SIMULATOR ====================
+    function simulatePython(code) {
+      const lines = code.split('\n');
+      const outputs = [];
+      const variables = {};
+      
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith('#')) continue;
+        
+        // Variable assignment
+        const assignMatch = trimmed.match(/^(\w+)\s*=\s*(.+)$/);
+        if (assignMatch) {
+          const [, varName, value] = assignMatch;
+          
+          // f-string
+          if (value.startsWith('f"') || value.startsWith("f'")) {
+            let result = value.slice(2, -1);
+            result = result.replace(/\{([^}]+)\}/g, (_, expr) => {
+              const [varExpr, format] = expr.split(':');
+              let val = variables[varExpr.trim()];
+              if (val === undefined) {
+                try {
+                  let evalExpr = varExpr;
+                  for (const [vName, vVal] of Object.entries(variables)) {
+                    evalExpr = evalExpr.replace(new RegExp(`\\b${vName}\\b`, 'g'), String(vVal));
+                  }
+                  val = Function(`"use strict"; return (${evalExpr})`)();
+                } catch { val = expr; }
+              }
+              if (format && format.includes('f')) {
+                const decimals = parseInt(format.replace(/[^0-9]/g, '')) || 0;
+                val = Number(val).toFixed(decimals);
+              }
+              return String(val);
+            });
+            variables[varName] = result;
+          }
+          // String
+          else if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+            variables[varName] = value.slice(1, -1);
+          }
+          // Boolean
+          else if (value === 'True') { variables[varName] = true; }
+          else if (value === 'False') { variables[varName] = false; }
+          // Number
+          else if (!isNaN(Number(value))) { variables[varName] = Number(value); }
+          // int(input(...))
+          else if (value.includes('int(input')) {
+            const match = value.match(/int\(input\(['"](.*)['"]\)\)/);
+            if (match) {
+              outputs.push(match[1] + '25');
+              variables[varName] = 25;
+            }
+          }
+          // input(...)
+          else if (value.includes('input(')) {
+            const match = value.match(/input\(['"](.*)['"]\)/);
+            if (match) {
+              outputs.push(match[1] + 'Пользователь');
+              variables[varName] = 'Пользователь';
+            }
+          }
+          // int/float/str conversion
+          else if (value.startsWith('int(') || value.startsWith('float(') || value.startsWith('str(')) {
+            const funcMatch = value.match(/(int|float|str)\((.+)\)/);
+            if (funcMatch) {
+              const [, func, inner] = funcMatch;
+              let innerVal = variables[inner] !== undefined ? variables[inner] : inner.replace(/["']/g, '');
+              if (func === 'int') variables[varName] = parseInt(innerVal);
+              else if (func === 'float') variables[varName] = parseFloat(innerVal);
+              else variables[varName] = String(innerVal);
+            }
+          }
+          // List
+          else if (value.startsWith('[') && value.endsWith(']')) {
+            try { variables[varName] = JSON.parse(value.replace(/'/g, '"')); }
+            catch { variables[varName] = value; }
+          }
+          // Expression
+          else {
+            try {
+              let expr = value;
+              for (const [vName, vVal] of Object.entries(variables)) {
+                expr = expr.replace(new RegExp(`\\b${vName}\\b`, 'g'), 
+                  typeof vVal === 'string' ? `"${vVal}"` : String(vVal));
+              }
+              variables[varName] = Function(`"use strict"; return (${expr})`)();
+            } catch { variables[varName] = value; }
+          }
+          continue;
+        }
+
+        // List append
+        const appendMatch = trimmed.match(/^(\w+)\.append\s*\(\s*(.+)\s*\)$/);
+        if (appendMatch) {
+          const [, listName, value] = appendMatch;
+          if (Array.isArray(variables[listName])) {
+            let toAdd = value;
+            if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+              toAdd = value.slice(1, -1);
+            } else if (!isNaN(Number(value))) {
+              toAdd = Number(value);
+            }
+            variables[listName].push(toAdd);
+          }
+          continue;
+        }
+
+        // Print statement
+        const printMatch = trimmed.match(/^print\s*\(\s*(.+)\s*\)$/);
+        if (printMatch) {
+          let content = printMatch[1];
+          
+          // f-string
+          if (content.startsWith('f"') || content.startsWith("f'")) {
+            let result = content.slice(2, -1);
+            result = result.replace(/\{([^}]+)\}/g, (_, expr) => {
+              const [varExpr, format] = expr.split(':');
+              let val = variables[varExpr.trim()];
+              if (val === undefined) {
+                try {
+                  let evalExpr = varExpr;
+                  for (const [vName, vVal] of Object.entries(variables)) {
+                    evalExpr = evalExpr.replace(new RegExp(`\\b${vName}\\b`, 'g'), String(vVal));
+                  }
+                  val = Function(`"use strict"; return (${evalExpr})`)();
+                } catch { val = expr; }
+              }
+              if (format) {
+                if (format.includes('f')) {
+                  const decimals = parseInt(format.replace(/[^0-9]/g, '')) || 0;
+                  val = Number(val).toFixed(decimals);
+                } else if (format.includes(',')) {
+                  val = Number(val).toLocaleString('en-US');
+                }
+              }
+              return String(val);
+            });
+            outputs.push(result);
+          }
+          // type() function
+          else if (content.startsWith('type(')) {
+            const typeMatch = content.match(/type\((\w+)\)/);
+            if (typeMatch) {
+              const varVal = variables[typeMatch[1]];
+              if (typeof varVal === 'number') {
+                outputs.push(Number.isInteger(varVal) ? "<class 'int'>" : "<class 'float'>");
+              } else if (typeof varVal === 'string') {
+                outputs.push("<class 'str'>");
+              } else if (typeof varVal === 'boolean') {
+                outputs.push("<class 'bool'>");
+              } else if (Array.isArray(varVal)) {
+                outputs.push("<class 'list'>");
+              }
+            }
+          }
+          // String literal
+          else if ((content.startsWith('"') && content.endsWith('"')) || (content.startsWith("'") && content.endsWith("'"))) {
+            outputs.push(content.slice(1, -1));
+          }
+          // Multiple values with comma
+          else if (content.includes(',')) {
+            const parts = content.split(',').map(p => p.trim());
+            const result = parts.map(part => {
+              if ((part.startsWith('"') && part.endsWith('"')) || (part.startsWith("'") && part.endsWith("'"))) {
+                return part.slice(1, -1);
+              }
+              if (variables[part] !== undefined) {
+                const val = variables[part];
+                if (Array.isArray(val)) return JSON.stringify(val).replace(/"/g, "'");
+                return String(val);
+              }
+              if (!isNaN(Number(part))) return part;
+              try {
+                let expr = part;
+                for (const [vName, vVal] of Object.entries(variables)) {
+                  expr = expr.replace(new RegExp(`\\b${vName}\\b`, 'g'), String(vVal));
+                }
+                return String(Function(`"use strict"; return (${expr})`)());
+              } catch { return part; }
+            }).join(' ');
+            outputs.push(result);
+          }
+          // Concatenation
+          else if (content.includes('+')) {
+            const parts = content.split('+').map(p => p.trim());
+            let result = '';
+            for (const part of parts) {
+              if ((part.startsWith('"') && part.endsWith('"')) || (part.startsWith("'") && part.endsWith("'"))) {
+                result += part.slice(1, -1);
+              } else if (part.startsWith('str(')) {
+                const strMatch = part.match(/str\((\w+)\)/);
+                if (strMatch && variables[strMatch[1]] !== undefined) {
+                  result += String(variables[strMatch[1]]);
+                }
+              } else if (variables[part] !== undefined) {
+                result += String(variables[part]);
+              } else if (!isNaN(Number(part))) {
+                result += part;
+              }
+            }
+            outputs.push(result);
+          }
+          // Single variable
+          else if (variables[content] !== undefined) {
+            const val = variables[content];
+            if (Array.isArray(val)) {
+              outputs.push(JSON.stringify(val).replace(/"/g, "'"));
+            } else {
+              outputs.push(String(val));
+            }
+          }
+          // Expression
+          else {
+            try {
+              let expr = content;
+              for (const [vName, vVal] of Object.entries(variables)) {
+                expr = expr.replace(new RegExp(`\\b${vName}\\b`, 'g'), String(vVal));
+              }
+              outputs.push(String(Function(`"use strict"; return (${expr})`)()));
+            } catch { outputs.push(content); }
+          }
+          continue;
+        }
+
+        // For loop (simplified)
+        const forMatch = trimmed.match(/^for\s+(\w+)\s+in\s+range\s*\(\s*(.+)\s*\)\s*:$/);
+        if (forMatch) {
+          const [, varName, rangeArgs] = forMatch;
+          const args = rangeArgs.split(',').map(a => {
+            const trimArg = a.trim();
+            return variables[trimArg] !== undefined ? variables[trimArg] : parseInt(trimArg);
+          });
+          let start = 0, end, step = 1;
+          if (args.length === 1) { end = args[0]; }
+          else if (args.length === 2) { start = args[0]; end = args[1]; }
+          else { start = args[0]; end = args[1]; step = args[2]; }
+          
+          // Find the loop body (next indented lines)
+          const lineIndex = lines.indexOf(line);
+          let loopBody = [];
+          for (let i = lineIndex + 1; i < lines.length; i++) {
+            const nextLine = lines[i];
+            if (nextLine.startsWith('    ') || nextLine.startsWith('\t')) {
+              loopBody.push(nextLine.trim());
+            } else if (nextLine.trim()) {
+              break;
+            }
+          }
+          
+          // Execute loop
+          for (let i = start; step > 0 ? i < end : i > end; i += step) {
+            variables[varName] = i;
+            for (const bodyLine of loopBody) {
+              // Simple print in loop
+              const loopPrint = bodyLine.match(/^print\s*\(\s*(.+)\s*\)$/);
+              if (loopPrint) {
+                let content = loopPrint[1];
+                if (content.startsWith('f"') || content.startsWith("f'")) {
+                  let result = content.slice(2, -1);
+                  result = result.replace(/\{([^}]+)\}/g, (_, expr) => {
+                    const [varExpr, format] = expr.split(':');
+                    let val = variables[varExpr.trim()];
+                    if (val === undefined) {
+                      try {
+                        let evalExpr = varExpr;
+                        for (const [vName, vVal] of Object.entries(variables)) {
+                          evalExpr = evalExpr.replace(new RegExp(`\\b${vName}\\b`, 'g'), String(vVal));
+                        }
+                        val = Function(`"use strict"; return (${evalExpr})`)();
+                      } catch { val = expr; }
+                    }
+                    if (format && format.includes('f')) {
+                      const decimals = parseInt(format.replace(/[^0-9]/g, '')) || 0;
+                      val = Number(val).toFixed(decimals);
+                    }
+                    return String(val);
+                  });
+                  outputs.push(result);
+                } else if (variables[content] !== undefined) {
+                  outputs.push(String(variables[content]));
+                } else {
+                  try {
+                    let expr = content;
+                    for (const [vName, vVal] of Object.entries(variables)) {
+                      expr = expr.replace(new RegExp(`\\b${vName}\\b`, 'g'), String(vVal));
+                    }
+                    outputs.push(String(Function(`"use strict"; return (${expr})`)()));
+                  } catch {}
+                }
+              }
+              // Variable update in loop
+              const updateMatch = bodyLine.match(/^(\w+)\s*(\+|\-)=\s*(.+)$/);
+              if (updateMatch) {
+                const [, vName, op, val] = updateMatch;
+                const numVal = variables[val] !== undefined ? variables[val] : Number(val);
+                if (op === '+') variables[vName] = (variables[vName] || 0) + numVal;
+                else variables[vName] = (variables[vName] || 0) - numVal;
+              }
+            }
+          }
+          continue;
+        }
+
+        // For in list
+        const forListMatch = trimmed.match(/^for\s+(\w+)\s+in\s+(\w+)\s*:$/);
+        if (forListMatch) {
+          const [, varName, listName] = forListMatch;
+          const list = variables[listName];
+          if (Array.isArray(list)) {
+            const lineIndex = lines.indexOf(line);
+            let loopBody = [];
+            for (let i = lineIndex + 1; i < lines.length; i++) {
+              const nextLine = lines[i];
+              if (nextLine.startsWith('    ') || nextLine.startsWith('\t')) {
+                loopBody.push(nextLine.trim());
+              } else if (nextLine.trim()) {
+                break;
+              }
+            }
+            
+            for (const item of list) {
+              variables[varName] = item;
+              for (const bodyLine of loopBody) {
+                const loopPrint = bodyLine.match(/^print\s*\(\s*(.+)\s*\)$/);
+                if (loopPrint) {
+                  const content = loopPrint[1];
+                  if (variables[content] !== undefined) {
+                    outputs.push(String(variables[content]));
+                  }
+                }
+                const updateMatch = bodyLine.match(/^(\w+)\s*(\+|\-)=\s*(.+)$/);
+                if (updateMatch) {
+                  const [, vName, op, val] = updateMatch;
+                  const numVal = variables[val] !== undefined ? variables[val] : Number(val);
+                  if (op === '+') variables[vName] = (variables[vName] || 0) + numVal;
+                  else variables[vName] = (variables[vName] || 0) - numVal;
+                }
+              }
+            }
+          }
+        }
+      }
+      
+      return outputs.join('\n');
+    }
+
+    // ==================== APP STATE ====================
+    let currentView = isLoggedIn ? 'home' : 'login'; // 'login', 'home' or 'lesson'
+    let currentLessonSlug = null;
+    let currentTaskIndex = 0;
+    let completedTasks = new Set();
+    let quizStates = {};
+    let codeValue = '';
+    let outputValue = '';
+    let isSuccess = false;
+    let errorDetail = null;
+
+    // ==================== RENDER FUNCTIONS ====================
+    function getCurrentLesson() {
+      return lessons.find(l => l.slug === currentLessonSlug);
+    }
+
+    function renderApp() {
+      const app = document.getElementById('app');
+      if (currentView === 'login') {
+        app.innerHTML = renderLoginPage();
+      } else if (currentView === 'home') {
+        app.innerHTML = renderHomePage();
+      } else {
+        app.innerHTML = renderLessonPage();
+      }
+      attachEventListeners();
+    }
+
+    function renderLoginPage() {
+      return `
+        <div class="min-h-screen flex flex-col">
+          <!-- Background -->
+          <div class="fixed inset-0 pointer-events-none">
+            <div class="absolute -left-32 -top-32 w-96 h-96 rounded-full bg-purple-500/10 blur-3xl"></div>
+            <div class="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-green-500/10 blur-3xl"></div>
+            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-purple-500/5 blur-3xl"></div>
+          </div>
+
+          <!-- Main Content -->
+          <main class="flex-1 flex items-center justify-center px-4 py-12 relative z-10">
+            <div class="w-full max-w-md">
+              <!-- Logo -->
+              <div class="text-center mb-8">
+                <div class="neon-glow-green w-16 h-16 rounded-2xl bg-neon-green/20 flex items-center justify-center mx-auto mb-4">
+                  <svg class="w-8 h-8 text-neon-green" fill="currentColor" viewBox="0 0 20 20"><path d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z"/></svg>
+                </div>
+                <h1 class="font-mono text-3xl font-bold bg-gradient-to-r from-neon-green to-neon-purple bg-clip-text text-transparent mb-2">PyStart</h1>
+                <p class="text-muted-foreground">Твой путь в IT</p>
+              </div>
+
+              <!-- Login Form -->
+              <div class="glass-panel rounded-2xl p-6 neon-glow-purple">
+                <h2 class="text-xl font-bold text-foreground mb-6 text-center">Добро пожаловать!</h2>
+                
+                <form id="loginForm" class="space-y-4">
+                  <div>
+                    <label class="block text-sm font-medium text-foreground mb-2">Имя</label>
+                    <input 
+                      type="text" 
+                      id="firstName" 
+                      required
+                      class="w-full px-4 py-3 rounded-lg bg-secondary/50 border border-border/50 text-foreground placeholder-muted-foreground focus:outline-none focus:border-neon-green/50 focus:ring-1 focus:ring-neon-green/50 transition-colors"
+                      placeholder="Введи своё имя"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-foreground mb-2">Фамилия</label>
+                    <input 
+                      type="text" 
+                      id="lastName" 
+                      required
+                      class="w-full px-4 py-3 rounded-lg bg-secondary/50 border border-border/50 text-foreground placeholder-muted-foreground focus:outline-none focus:border-neon-green/50 focus:ring-1 focus:ring-neon-green/50 transition-colors"
+                      placeholder="Введи свою фамилию"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-foreground mb-2">Класс</label>
+                    <input 
+                      type="text" 
+                      id="userClass" 
+                      required
+                      class="w-full px-4 py-3 rounded-lg bg-secondary/50 border border-border/50 text-foreground placeholder-muted-foreground focus:outline-none focus:border-neon-green/50 focus:ring-1 focus:ring-neon-green/50 transition-colors"
+                      placeholder="Например: 5Б"
+                    />
+                  </div>
+
+                  <button 
+                    type="submit"
+                    class="w-full neon-glow-green bg-neon-green text-background font-semibold py-3 px-6 rounded-lg hover:scale-[1.02] transition-transform flex items-center justify-center gap-2 mt-6"
+                  >
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clip-rule="evenodd"/></svg>
+                    <span>Начать учиться</span>
+                  </button>
+                </form>
+              </div>
+
+              <p class="text-center text-sm text-muted-foreground mt-6">
+                10 уроков по Python для начинающих
+              </p>
+            </div>
+          </main>
+        </div>
+      `;
+    }
+
+    function renderHomePage() {
+      const progressPercent = getProgressPercent();
+      return `
+        <div class="min-h-screen flex flex-col">
+          <!-- Background -->
+          <div class="fixed inset-0 pointer-events-none">
+            <div class="absolute -left-32 -top-32 w-96 h-96 rounded-full bg-purple-500/10 blur-3xl"></div>
+            <div class="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-green-500/10 blur-3xl"></div>
+          </div>
+          
+          <!-- Header -->
+          <header class="glass-panel border-b border-border/30 relative z-20">
+            <div class="flex items-center justify-between px-4 py-3 lg:px-6">
+              <div class="flex items-center gap-3">
+                <div class="neon-glow-green w-10 h-10 rounded-xl bg-neon-green/20 flex items-center justify-center">
+                  <svg class="w-5 h-5 text-neon-green" fill="currentColor" viewBox="0 0 20 20"><path d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z"/></svg>
+                </div>
+                <div>
+                  <h1 class="font-mono text-lg font-bold bg-gradient-to-r from-neon-green to-neon-purple bg-clip-text text-transparent">PyStart</h1>
+                  <p class="text-xs text-muted-foreground hidden sm:block">${currentUser ? currentUser.lastName + ' ' + currentUser.firstName + ', ' + currentUser.userClass : 'Твой путь в IT'}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 px-4 py-2 rounded-full border border-neon-green/30 bg-neon-green/10">
+                  <svg class="w-4 h-4 text-neon-green" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <span class="font-mono text-sm font-semibold text-neon-green">${progress.totalXp} XP</span>
+                </div>
+                <button onclick="logoutUser()" class="p-2 rounded-lg border border-border/30 bg-secondary/50 text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors" title="Выйти">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <!-- Main Content -->
+          <main class="flex-1 flex flex-col items-center justify-center px-4 py-12 relative z-10">
+            <div class="text-center mb-12">
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-neon-green/30 bg-neon-green/10 mb-6">
+                <svg class="w-4 h-4 text-neon-green" fill="currentColor" viewBox="0 0 20 20"><path d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633z"/></svg>
+                <span class="font-mono text-sm text-neon-green">Интерактивный курс Python</span>
+              </div>
+              
+              <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                Научись программировать<br>
+                <span class="text-neon-green">с нуля</span>
+              </h1>
+              
+              <p class="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
+                ${lessons.length} интерактивных уроков, которые превратят тебя из новичка в начинающего Python-разработчика
+              </p>
+              
+              <!-- Stats -->
+              <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <div class="glass-panel rounded-xl px-6 py-3 flex items-center gap-3">
+                  <svg class="w-5 h-5 text-neon-purple" fill="currentColor" viewBox="0 0 20 20"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/></svg>
+                  <div class="text-left">
+                    <p class="text-2xl font-bold">${lessons.length}</p>
+                    <p class="text-xs text-muted-foreground">уроков</p>
+                  </div>
+                </div>
+                <div class="glass-panel rounded-xl px-6 py-3 flex items-center gap-3">
+                  <svg class="w-5 h-5 text-neon-green" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <div class="text-left">
+                    <p class="text-2xl font-bold">${progress.totalXp}</p>
+                    <p class="text-xs text-muted-foreground">XP заработано</p>
+                  </div>
+                </div>
+                <div class="glass-panel rounded-xl px-6 py-3 flex items-center gap-3">
+                  <svg class="w-5 h-5 text-neon-purple" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
+                  <div class="text-left">
+                    <p class="text-2xl font-bold">${Math.round(progressPercent)}%</p>
+                    <p class="text-xs text-muted-foreground">прогресс</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- CTA Button -->
+              <button onclick="startLearning()" class="neon-glow-green inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-neon-green text-background font-semibold text-lg hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
+                <span>${progress.completedLessons.length > 0 ? 'Продолжить обучение' : 'Начать обучение'}</span>
+              </button>
+            </div>
+            
+            <!-- Lessons Grid -->
+            <div class="w-full max-w-5xl">
+              <h2 class="text-2xl font-bold text-center mb-6">Программа курса</h2>
+              <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                ${lessons.map(lesson => {
+                  const completed = isLessonCompleted(lesson.id);
+                  const unlocked = isLessonUnlocked(lesson.id);
+                  const current = !completed && unlocked;
+                  return `
+                    <div onclick="${unlocked ? `openLesson('${lesson.slug}')` : ''}" 
+                         class="glass-panel rounded-xl p-4 transition-all ${unlocked ? 'cursor-pointer hover:scale-[1.02]' : 'opacity-50 cursor-not-allowed'} ${current ? 'neon-glow-green border border-neon-green/50' : ''}">
+                      <div class="flex items-center justify-between mb-3">
+                        <div class="w-10 h-10 rounded-lg flex items-center justify-center ${completed ? 'bg-neon-green/20 text-neon-green' : current ? 'bg-neon-green text-background' : 'bg-neon-purple/20 text-neon-purple'}">
+                          ${completed ? '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>' : '<span class="text-sm font-bold">' + (lesson.id + 1) + '</span>'}
+                        </div>
+                        <span class="px-2 py-1 rounded-full bg-secondary text-xs text-muted-foreground font-mono">+${lesson.xpReward} XP</span>
+                      </div>
+                      <h3 class="font-semibold mb-1">${lesson.shortTitle}</h3>
+                      <p class="text-sm text-muted-foreground line-clamp-2">${lesson.title}</p>
+                      ${completed ? '<span class="inline-block mt-2 text-xs text-neon-green">Пройден</span>' : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </main>
+          
+          <footer class="border-t border-border/30 py-6 text-center text-sm text-muted-foreground relative z-10">
+            <p>PyStart — интерактивная платформа для изучения Python</p>
+          </footer>
+        </div>
+      `;
+    }
+
+    function renderLessonPage() {
+      const lesson = getCurrentLesson();
+      if (!lesson) return '<div>Урок не найден</div>';
+      
+      const task = lesson.tasks[currentTaskIndex];
+      
+      return `
+        <div class="h-screen flex flex-col overflow-hidden">
+          <!-- Background -->
+          <div class="fixed inset-0 pointer-events-none">
+            <div class="absolute -left-32 -top-32 w-96 h-96 rounded-full bg-purple-500/10 blur-3xl"></div>
+            <div class="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-green-500/10 blur-3xl"></div>
+          </div>
+          
+          <!-- Header -->
+          <header class="glass-panel border-b border-border/30 relative z-20 shrink-0">
+            <div class="flex items-center justify-between px-4 py-3 lg:px-6">
+              <div class="flex items-center gap-3">
+                <button onclick="goHome()" class="flex items-center gap-2 hover:text-neon-green transition-colors">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/></svg>
+                  <span class="hidden sm:inline">Назад</span>
+                </button>
+                <div class="w-px h-6 bg-border hidden sm:block"></div>
+                <div class="neon-glow-green w-8 h-8 rounded-lg bg-neon-green/20 flex items-center justify-center">
+                  <svg class="w-4 h-4 text-neon-green" fill="currentColor" viewBox="0 0 20 20"><path d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633z"/></svg>
+                </div>
+                <span class="font-mono text-sm text-neon-green">Урок ${lesson.id + 1}</span>
+              </div>
+<div class="flex items-center gap-3">
+    ${currentUser ? `<span class="hidden md:block text-sm text-muted-foreground">${currentUser.lastName} ${currentUser.firstName}, ${currentUser.userClass}</span>` : ''}
+    <div class="flex items-center gap-2 px-4 py-2 rounded-full border border-neon-green/30 bg-neon-green/10">
+      <svg class="w-4 h-4 text-neon-green" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+      <span class="font-mono text-sm font-semibold text-neon-green">${progress.totalXp} XP</span>
+    </div>
+  </div>
+  </div>
+  </header>
+
+          <!-- Main Content -->
+          <main class="flex-1 flex gap-4 overflow-hidden p-4 relative z-10">
+            <!-- Theory Panel (Desktop) -->
+            <div class="hidden lg:flex lg:flex-1 lg:flex-col glass-panel rounded-xl overflow-hidden">
+              <div class="flex items-center gap-2 border-b border-border/30 px-6 py-4 shrink-0">
+                <div class="w-8 h-8 rounded-lg bg-neon-purple/20 flex items-center justify-center">
+                  <svg class="w-4 h-4 text-neon-purple" fill="currentColor" viewBox="0 0 20 20"><path d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633z"/></svg>
+                </div>
+                <div>
+                  <h2 class="font-mono text-xs uppercase tracking-wider text-neon-purple">Урок ${lesson.id}</h2>
+                  <p class="text-sm text-muted-foreground">Теория и материалы</p>
+                </div>
+              </div>
+              <div class="flex-1 overflow-y-auto p-6">
+                ${renderTheory(lesson)}
+              </div>
+            </div>
+
+            <!-- IDE Panel -->
+            <div class="flex-1 flex flex-col gap-4 lg:w-96 lg:flex-none">
+              <!-- Mobile Theory Accordion -->
+              <details class="glass-panel rounded-xl lg:hidden">
+                <summary class="p-4 cursor-pointer list-none">
+                  <div class="flex items-center justify-between">
+                    <span class="font-semibold">Теория урока</span>
+                    <span class="text-sm text-muted-foreground">Нажми, чтобы открыть</span>
+                  </div>
+                </summary>
+                <div class="border-t border-border/30 p-4 max-h-[50vh] overflow-y-auto">
+                  ${renderTheory(lesson)}
+                </div>
+              </details>
+
+              <!-- Code Editor -->
+              <div class="glass-panel flex-1 flex flex-col rounded-xl overflow-hidden min-h-0">
+                <div class="flex items-center justify-between border-b border-border/30 px-4 py-3 shrink-0">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-md bg-neon-green/20 flex items-center justify-center">
+                      <svg class="w-3 h-3 text-neon-green" fill="currentColor" viewBox="0 0 20 20"><path d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633z"/></svg>
+                    </div>
+                    <span class="font-mono text-xs text-muted-foreground">main.py</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <button onclick="resetCode()" class="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
+                      <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+                      <span class="hidden sm:inline">Сброс</span>
+                    </button>
+                    <div class="flex gap-1.5">
+                      <span class="w-3 h-3 rounded-full bg-neon-red/60"></span>
+                      <span class="w-3 h-3 rounded-full bg-yellow-500/60"></span>
+                      <span class="w-3 h-3 rounded-full bg-neon-green/60"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex-1 code-editor overflow-hidden relative">
+                  <textarea id="codeEditor" class="absolute inset-0 w-full h-full resize-none bg-transparent p-4 font-mono text-sm leading-6 outline-none text-foreground" spellcheck="false" placeholder="# Пиши свой код здесь..."></textarea>
+                </div>
+              </div>
+
+              <!-- Console -->
+              <div class="glass-panel rounded-xl overflow-hidden shrink-0">
+                <div class="flex items-center gap-2 border-b border-border/30 px-4 py-3">
+                  <svg class="w-4 h-4 text-muted-foreground" fill="currentColor" viewBox="0 0 20 20"><path d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633z"/></svg>
+                  <span class="font-mono text-xs uppercase tracking-wider text-muted-foreground">Консоль</span>
+                </div>
+                <div class="code-editor min-h-[80px] max-h-[150px] overflow-y-auto p-4 font-mono text-sm">
+                  ${outputValue ? `
+                    <div class="space-y-2">
+                      ${outputValue.split('\n').map(line => `<div class="${isSuccess ? 'text-neon-green' : 'text-foreground'}">&gt;&gt;&gt; ${line}</div>`).join('')}
+                      ${isSuccess && !isLessonCompleted(lesson.id) ? `<div class="mt-3 p-3 rounded-lg border border-neon-green/30 bg-neon-green/10 text-neon-green animate-pulse">Отлично! Задание выполнено! +${lesson.xpReward} XP</div>` : ''}
+                      ${errorDetail ? `<div class="mt-3 p-3 rounded-lg border border-neon-red/30 bg-neon-red/10"><p class="font-medium text-neon-red">${errorDetail.message}</p><p class="mt-1 text-sm text-neon-red/80">Подсказка: ${errorDetail.hint}</p></div>` : ''}
+                    </div>
+                  ` : '<span class="text-muted-foreground">&gt;&gt;&gt; Результат появится здесь...</span>'}
+                </div>
+              </div>
+
+              <!-- Task Card -->
+              <div class="glass-panel rounded-xl overflow-hidden shrink-0">
+                <div class="flex items-center justify-between border-b border-border/30 px-4 py-3">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-md bg-neon-purple/20 flex items-center justify-center">
+                      <svg class="w-3 h-3 text-neon-purple" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <span class="font-mono text-xs uppercase tracking-wider text-neon-purple">Задание ${currentTaskIndex + 1}/${lesson.tasks.length}</span>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-neon-purple/20 font-mono text-xs text-neon-purple">+${lesson.xpReward} XP</span>
+                </div>
+                <div class="p-4">
+                  <h3 class="font-semibold mb-2">${task?.title || ''}</h3>
+                  <p class="text-sm text-muted-foreground mb-4">${task?.description || ''}</p>
+                  
+                  <!-- Task Navigation -->
+                  ${lesson.tasks.length > 1 ? `
+                    <div class="flex items-center gap-2 mb-4">
+                      <button onclick="prevTask()" ${currentTaskIndex === 0 ? 'disabled' : ''} class="p-2 rounded-lg border border-border/30 hover:bg-secondary disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                      </button>
+                      <div class="flex-1 flex justify-center gap-1">
+                        ${lesson.tasks.map((_, i) => `
+                          <button onclick="goToTask(${i})" class="w-2 h-2 rounded-full transition-colors ${i === currentTaskIndex ? 'bg-neon-purple' : completedTasks.has(i) ? 'bg-neon-green' : 'bg-muted'}"></button>
+                        `).join('')}
+                      </div>
+                      <button onclick="nextTask()" ${currentTaskIndex === lesson.tasks.length - 1 ? 'disabled' : ''} class="p-2 rounded-lg border border-border/30 hover:bg-secondary disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+                      </button>
+                    </div>
+                  ` : ''}
+                  
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <button onclick="runCode()" class="neon-glow-green flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-neon-green font-semibold text-background hover:scale-[1.02] transition-transform">
+                      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                      <span>ЗАПУСТИТЬ КОД</span>
+                    </button>
+                    ${isSuccess && getNextLesson() ? `
+                      <button onclick="goToNextLesson()" class="flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-neon-purple/50 bg-neon-purple/10 font-semibold text-neon-purple hover:bg-neon-purple/20 transition-colors">
+                        <span>Далее</span>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      `;
+    }
+
+    function renderTheory(lesson) {
+      return `
+        <article class="space-y-6">
+          <h1 class="text-2xl lg:text-3xl font-bold leading-tight">${lesson.theory.heading}</h1>
+          ${lesson.theory.blocks.map((block, index) => {
+            if (block.type === 'text') {
+              return `<p class="text-base leading-relaxed text-foreground/90">${block.content}</p>`;
+            }
+            if (block.type === 'definition') {
+              return `
+                <div class="relative overflow-hidden rounded-xl border border-blue-500/30 bg-blue-500/5 p-5">
+                  <div class="flex items-center gap-2 mb-3">
+                    <div class="w-6 h-6 rounded-md bg-blue-500/20 flex items-center justify-center">
+                      <svg class="w-3 h-3 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/></svg>
+                    </div>
+                    <h3 class="font-mono text-sm font-semibold uppercase tracking-wider text-blue-400">Определение</h3>
+                  </div>
+                  <p class="leading-relaxed text-foreground/90">${block.content}</p>
+                </div>
+              `;
+            }
+            if (block.type === 'analogy') {
+              return `
+                <div class="relative overflow-hidden rounded-xl border border-amber-500/30 bg-amber-500/5 p-5">
+                  <div class="flex items-center gap-2 mb-3">
+                    <div class="w-6 h-6 rounded-md bg-amber-500/20 flex items-center justify-center">
+                      <svg class="w-3 h-3 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <h3 class="font-mono text-sm font-semibold uppercase tracking-wider text-amber-400">Аналогия</h3>
+                  </div>
+                  <p class="leading-relaxed text-foreground/90">${block.content}</p>
+                </div>
+              `;
+            }
+            if (block.type === 'history') {
+              return `
+                <div class="relative overflow-hidden rounded-xl border border-cyan-500/30 bg-cyan-500/5 p-5">
+                  <div class="flex items-center gap-2 mb-3">
+                    <div class="w-6 h-6 rounded-md bg-cyan-500/20 flex items-center justify-center">
+                      <svg class="w-3 h-3 text-cyan-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <h3 class="font-mono text-sm font-semibold uppercase tracking-wider text-cyan-400">Из истории</h3>
+                  </div>
+                  <p class="leading-relaxed text-foreground/90">${block.content}</p>
+                </div>
+              `;
+            }
+            if (block.type === 'concept') {
+              return `
+                <div class="neon-glow-purple relative overflow-hidden rounded-xl border border-neon-purple/30 bg-neon-purple/5 p-5">
+                  <div class="flex items-center gap-2 mb-3">
+                    <div class="w-6 h-6 rounded-md bg-neon-purple/20 flex items-center justify-center">
+                      <svg class="w-3 h-3 text-neon-purple" fill="currentColor" viewBox="0 0 20 20"><path d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633z"/></svg>
+                    </div>
+                    <h3 class="font-mono text-sm font-semibold uppercase tracking-wider text-neon-purple">Ключевая концепция</h3>
+                  </div>
+                  <p class="whitespace-pre-wrap leading-relaxed text-foreground/90">${block.content}</p>
+                </div>
+              `;
+            }
+            if (block.type === 'tip') {
+              return `
+                <div class="relative overflow-hidden rounded-xl border border-neon-green/30 bg-neon-green/5 p-5">
+                  <div class="flex items-center gap-2 mb-3">
+                    <div class="w-6 h-6 rounded-md bg-neon-green/20 flex items-center justify-center">
+                      <svg class="w-3 h-3 text-neon-green" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"/></svg>
+                    </div>
+                    <h3 class="font-mono text-sm font-semibold uppercase tracking-wider text-neon-green">Полезный совет</h3>
+                  </div>
+                  <p class="leading-relaxed text-foreground/90">${block.content}</p>
+                </div>
+              `;
+            }
+            if (block.type === 'warning') {
+              return `
+                <div class="relative overflow-hidden rounded-xl border border-neon-red/30 bg-neon-red/5 p-5">
+                  <div class="flex items-center gap-2 mb-3">
+                    <div class="w-6 h-6 rounded-md bg-neon-red/20 flex items-center justify-center">
+                      <svg class="w-3 h-3 text-neon-red" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <h3 class="font-mono text-sm font-semibold uppercase tracking-wider text-neon-red">Важно помнить</h3>
+                  </div>
+                  <p class="leading-relaxed text-foreground/90">${block.content}</p>
+                </div>
+              `;
+            }
+            if (block.type === 'code' && block.code) {
+              const lines = block.code.code.split('\n');
+              return `
+                <div class="space-y-2">
+                  ${block.content ? `<p class="text-sm text-muted-foreground">${block.content}</p>` : ''}
+                  <div class="overflow-hidden rounded-xl border border-border/50">
+                    <div class="flex items-center justify-between border-b border-border/50 bg-secondary/50 px-4 py-2">
+                      <span class="font-mono text-xs text-muted-foreground">${block.code.filename}</span>
+                      <div class="flex gap-1.5">
+                        <span class="w-3 h-3 rounded-full bg-neon-red/60"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500/60"></span>
+                        <span class="w-3 h-3 rounded-full bg-neon-green/60"></span>
+                      </div>
+                    </div>
+                    <div class="code-editor overflow-x-auto p-4">
+                      <pre class="font-mono text-sm">${lines.map((line, i) => `<div class="flex"><span class="w-8 shrink-0 select-none text-muted-foreground">${i + 1}</span><code class="${line.trim().startsWith('#') ? 'text-muted-foreground italic' : 'text-foreground'}">${escapeHtml(line)}</code></div>`).join('')}</pre>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }
+            if (block.type === 'example' && block.code) {
+              const lines = block.code.code.split('\n');
+              return `
+                <div class="space-y-2">
+                  ${block.content ? `<p class="text-sm text-muted-foreground">${block.content}</p>` : ''}
+                  <div class="overflow-hidden rounded-xl border border-orange-500/30">
+                    <div class="flex items-center justify-between border-b border-orange-500/30 bg-orange-500/5 px-4 py-2">
+                      <span class="font-mono text-xs text-orange-400">${block.code.filename}</span>
+                      <span class="rounded bg-orange-500/20 px-2 py-0.5 text-xs text-orange-400">Пример</span>
+                    </div>
+                    <div class="code-editor overflow-x-auto p-4">
+                      <pre class="font-mono text-sm">${lines.map((line, i) => {
+                        const isError = line.includes('ОШИБКА') || line.includes('Error') || line.includes('НЕПРАВИЛЬНО');
+                        const isCorrect = line.includes('ПРАВИЛЬНО') || line.includes('Правильно');
+                        const isComment = line.trim().startsWith('#');
+                        return `<div class="flex"><span class="w-8 shrink-0 select-none text-muted-foreground">${i + 1}</span><code class="${isError ? 'text-neon-red' : isCorrect ? 'text-neon-green' : isComment ? 'text-muted-foreground italic' : 'text-foreground'}">${escapeHtml(line)}</code></div>`;
+                      }).join('')}</pre>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }
+            if (block.type === 'quiz' && block.quiz) {
+              const quizState = quizStates[index] || { selectedOption: null, isAnswered: false };
+              const correctOption = block.quiz.options.find(o => o.isCorrect);
+              return `
+                <div class="relative overflow-hidden rounded-xl border border-neon-purple/30 bg-neon-purple/5 p-5" id="quiz-${index}">
+                  <div class="flex items-center gap-2 mb-3">
+                    <div class="w-6 h-6 rounded-md bg-neon-purple/20 flex items-center justify-center">
+                      <svg class="w-3 h-3 text-neon-purple" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
+                    </div>
+                    <h3 class="font-mono text-sm font-semibold uppercase tracking-wider text-neon-purple">Проверь себя</h3>
+                  </div>
+                  <p class="mb-4 font-medium leading-relaxed">${block.quiz.question}</p>
+                  <div class="space-y-2">
+                    ${block.quiz.options.map(option => {
+                      const isSelected = quizState.selectedOption === option.id;
+                      const isCorrectOpt = option.isCorrect;
+                      const showResult = quizState.isAnswered;
+                      let btnClass = 'w-full rounded-lg border p-3 text-left transition-all duration-200 ';
+                      if (showResult) {
+                        if (isCorrectOpt) {
+                          btnClass += 'border-neon-green/50 bg-neon-green/10 text-neon-green';
+                        } else if (isSelected && !isCorrectOpt) {
+                          btnClass += 'border-neon-red/50 bg-neon-red/10 text-neon-red';
+                        } else {
+                          btnClass += 'border-border/30 bg-secondary/30 text-muted-foreground';
+                        }
+                      } else {
+                        btnClass += 'border-border/30 bg-secondary/50 text-foreground hover:border-neon-purple/50 hover:bg-neon-purple/10';
+                      }
+                      return `
+                        <button onclick="answerQuiz(${index}, '${option.id}')" ${showResult ? 'disabled' : ''} class="${btnClass}">
+                          <div class="flex items-center gap-3">
+                            <span class="w-6 h-6 shrink-0 flex items-center justify-center rounded-full border border-current text-xs font-bold">${option.id.toUpperCase()}</span>
+                            <span class="flex-1 text-left">${option.text}</span>
+                            ${showResult && isCorrectOpt ? '<svg class="w-4 h-4 text-neon-green" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>' : ''}
+                            ${showResult && isSelected && !isCorrectOpt ? '<svg class="w-4 h-4 text-neon-red" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>' : ''}
+                          </div>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${quizState.isAnswered ? `
+                    <div class="mt-4 p-3 rounded-lg ${quizState.selectedOption === correctOption?.id ? 'border border-neon-green/30 bg-neon-green/10 text-neon-green' : 'border border-neon-red/30 bg-neon-red/10 text-foreground'}">
+                      <p class="text-sm font-medium">${quizState.selectedOption === correctOption?.id ? 'Правильно!' : `Неправильно. Правильный ответ: ${correctOption?.text}`}</p>
+                      <p class="mt-1 text-sm opacity-80">${block.quiz.explanation}</p>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }
+            return '';
+          }).join('')}
+        </article>
+      `;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // ==================== EVENT HANDLERS ====================
+    
+    async function handleStartClick(firstName, lastName, userClass) {
+      const AIRTABLE_TOKEN = 'patNoBBPVPp71nPcD.fc3b317bfe29757d93e1c9857cb3fc8b0073c7831bbf25ca171c7de9016bf80d';
+      const AIRTABLE_BASE_ID = 'app5TMqWNWSh1FOe2';
+      const AIRTABLE_TABLE = 'Table%201';
+
+      const url = `https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/${AIRTABLE_TABLE}`;
+      
+      const requestBody = {
+        records: [
+          {
+            fields: {
+              "FirstName": firstName,
+              "LastName": lastName,
+              "Class": userClass,
+              "Progress": 0
+            }
+          }
+        ]
+      };
+
+      console.log('[v0] Sending to Airtable:', url);
+      console.log('[v0] Request body:', JSON.stringify(requestBody));
+
+      try {
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${AIRTABLE_TOKEN}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(requestBody)
+        });
+
+        console.log('[v0] Response status:', response.status);
+        
+        const result = await response.json();
+        console.log('[v0] Response body:', result);
+
+        if (response.ok) {
+          console.log('[v0] Данные успешно отправлены в Airtable!');
+          alert('Регистрация успешна!');
+          return result.records && result.records[0] ? result.records[0].id : null;
+        } else {
+          console.error('[v0] Ошибка Airtable:', result.error?.message || result);
+          alert('Ошибка при отправке данных: ' + (result.error?.message || 'Неизвестная ошибка'));
+          return null;
+        }
+      } catch (error) {
+        console.error('[v0] Ошибка сети:', error);
+        alert('Ошибка сети: ' + error.message);
+        return null;
+      }
+    }
+
+function attachEventListeners() {
+  // Login form handler
+  const loginForm = document.getElementById('loginForm');
+  if (loginForm) {
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const userClass = document.getElementById('userClass').value.trim();
+      
+      if (firstName && lastName && userClass) {
+        // Show loading state
+        const submitBtn = loginForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<span class="animate-pulse">Отправка...</span>';
+        submitBtn.disabled = true;
+
+        // Send to Airtable
+        const airtableId = await handleStartClick(firstName, lastName, userClass);
+
+        // Create user profile with Airtable ID
+        currentUser = createUserProfile(firstName, lastName, userClass);
+        if (airtableId) {
+          currentUser.airtableId = airtableId;
+        }
+        saveUserProfile(currentUser);
+        isLoggedIn = true;
+        progress = loadProgress();
+        currentView = 'home';
+        renderApp();
+      }
+    });
+  }
+
+  // Code editor handler
+  const codeEditor = document.getElementById('codeEditor');
+  if (codeEditor) {
+    // Set the current value (should be empty for new tasks)
+    codeEditor.value = codeValue;
+    codeEditor.addEventListener('input', (e) => {
+      codeValue = e.target.value;
+    });
+  }
+  }
+
+    function goHome() {
+      currentView = 'home';
+      currentLessonSlug = null;
+      renderApp();
+    }
+
+    function startLearning() {
+      const nextLesson = lessons.find(l => !isLessonCompleted(l.id)) || lessons[0];
+      openLesson(nextLesson.slug);
+    }
+
+function openLesson(slug) {
+  const lesson = lessons.find(l => l.slug === slug);
+  if (!lesson || !isLessonUnlocked(lesson.id)) return;
+  
+  currentView = 'lesson';
+  currentLessonSlug = slug;
+  currentTaskIndex = 0;
+  completedTasks = new Set();
+  quizStates = {};
+  codeValue = '';
+  outputValue = '';
+      isSuccess = false;
+      errorDetail = null;
+      renderApp();
+    }
+
+    function getNextLesson() {
+      const lesson = getCurrentLesson();
+      if (!lesson) return null;
+      return lessons.find(l => l.id === lesson.id + 1);
+    }
+
+    function goToNextLesson() {
+      const next = getNextLesson();
+      if (next) {
+        openLesson(next.slug);
+      }
+    }
+
+function runCode() {
+    const lesson = getCurrentLesson();
+    const task = lesson?.tasks[currentTaskIndex];
+    if (!task) return;
+    
+    const editor = document.getElementById('codeEditor');
+    codeValue = editor?.value || codeValue;
+    
+    // Check if code is empty
+    if (!codeValue.trim()) {
+      outputValue = '';
+      isSuccess = false;
+      errorDetail = { 
+        message: 'Редактор пустой!', 
+        hint: 'Напиши код самостоятельно и нажми "Запустить".' 
+      };
+      renderApp();
+      return;
+    }
+    
+    outputValue = simulatePython(codeValue);
+    isSuccess = task.validator(codeValue, outputValue);
+    errorDetail = null;
+    
+    if (isSuccess) {
+      outputValue = outputValue + '\n\nУспешно! Тест пройден.';
+      completedTasks.add(currentTaskIndex);
+      if (completedTasks.size === lesson.tasks.length && !isLessonCompleted(lesson.id)) {
+        markLessonComplete(lesson.id, lesson.xpReward);
+      }
+    } else {
+      // Strict error checking without revealing the answer
+      const code = codeValue.trim();
+      
+      // Check for common syntax errors
+      if (!code.includes('print')) {
+        errorDetail = { 
+          message: 'Ошибка: функция print() не найдена', 
+          hint: 'Какую функцию используют для вывода текста на экран?' 
+        };
+      } else if (!code.includes('(') || !code.includes(')')) {
+        errorDetail = { 
+          message: 'Ошибка: отсутствуют скобки', 
+          hint: 'После имени функции должны быть круглые скобки ()' 
+        };
+      } else if (!code.includes('"') && !code.includes("'")) {
+        errorDetail = { 
+          message: 'Ошибка: текст должен быть в кавычках', 
+          hint: 'Строки в Python записываются в кавычках: "текст" или \'текст\'' 
+        };
+      } else if (outputValue.includes('Error') || outputValue.includes('ошибка')) {
+        errorDetail = { 
+          message: 'Ошибка в синтаксисе', 
+          hint: 'Проверь правильность написания команды' 
+        };
+      } else {
+        // Check task-specific errors
+        for (const err of task.errorExplanations || []) {
+          const pattern = err.pattern;
+          const matches = typeof pattern === 'string'
+            ? (codeValue.includes(pattern) || outputValue.includes(pattern))
+            : (pattern.test(codeValue) || pattern.test(outputValue));
+          if (matches) {
+            errorDetail = { message: err.message, hint: err.hint };
+            break;
+          }
+        }
+        
+        // Generic error if no specific match
+        if (!errorDetail) {
+          errorDetail = { 
+            message: 'Ошибка: результат не соответствует ожидаемому', 
+            hint: 'Внимательно прочитай задание и проверь свой код' 
+          };
+        }
+      }
+    }
+    
+    renderApp();
+  }
+
+function resetCode() {
+  codeValue = '';
+  outputValue = '';
+  isSuccess = false;
+  errorDetail = null;
+  renderApp();
+  }
+
+function prevTask() {
+  if (currentTaskIndex > 0) {
+  currentTaskIndex--;
+  codeValue = '';
+  outputValue = '';
+  isSuccess = false;
+  errorDetail = null;
+  renderApp();
+  }
+  }
+
+function nextTask() {
+  const lesson = getCurrentLesson();
+  if (lesson && currentTaskIndex < lesson.tasks.length - 1) {
+  currentTaskIndex++;
+  codeValue = '';
+  outputValue = '';
+  isSuccess = false;
+  errorDetail = null;
+  renderApp();
+  }
+  }
+
+    function goToTask(index) {
+      const lesson = getCurrentLesson();
+      if (lesson && index >= 0 && index < lesson.tasks.length) {
+        currentTaskIndex = index;
+        codeValue = '';
+        outputValue = '';
+        isSuccess = false;
+        errorDetail = null;
+        renderApp();
+      }
+    }
+
+    function answerQuiz(index, optionId) {
+      quizStates[index] = { selectedOption: optionId, isAnswered: true };
+      renderApp();
+    }
+
+    // ==================== INITIALIZE ====================
+    renderApp();
+  </script>
+</body>
+</html>
